@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 220 23.1% 5.1%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 23.1% 5.1%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 23.1% 5.1%;
+
+    --primary: 222.4 75.4% 23.9%;
+    --primary-foreground: 0 0% 100%;
+    --primary-sky: 222.4 75.4% 23.9%;
+
+    --secondary: 216 26.3% 96.3%;
+    --secondary-foreground: 220 23.1% 5.1%;
+
+    --muted: 216 26.3% 96.3%;
+    --muted-foreground: 220 14% 33.7%;
+
+    --accent: 216 26.3% 96.3%;
+    --accent-foreground: 220 23.1% 5.1%;
+
+    /* The brand palette has no red: errors are set apart by a box, not by hue */
+    --destructive: 220 23.1% 5.1%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 218.2 19.3% 88.8%;
+    --input: 218.2 19.3% 88.8%;
+    --ring: 222.4 75.4% 23.9%;
+
+    --cursor: 217.1 16.3% 74.7%;
+
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 220 23.1% 5.1%;
+    --foreground: 0 0% 100%;
+
+    --card: 220 23.1% 5.1%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 220 23.1% 5.1%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 217.1 16.3% 74.7%;
+    --primary-foreground: 220 23.1% 5.1%;
+    --primary-sky: 217.1 16.3% 74.7%;
+
+    --secondary: 222.4 75.4% 23.9%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 222.4 75.4% 23.9%;
+    --muted-foreground: 217.1 16.3% 74.7%;
+
+    --accent: 222.4 75.4% 23.9%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 0% 100%;
+    --destructive-foreground: 220 23.1% 5.1%;
+
+    --border: 220 14% 33.7%;
+    --input: 220 14% 33.7%;
+    --ring: 217.1 16.3% 74.7%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3,
+  .brand-heading {
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.02em;
+  }
+  /* Letter spacing breaks the joins between Arabic letters */
+  :lang(ar) :is(h1, h2, h3) {
+    letter-spacing: 0;
+  }
+}
+
+/* The logo's typing cursor, under page headings (same 240:130 proportions) */
+.name_underline::after {
+  content: "";
+  display: block;
+  width: 1.5rem;
+  height: 0.8125rem;
+  margin-top: 0.6rem;
+  background-color: hsl(var(--cursor));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .blinking-cursor rect {
+    animation: cursor-blink 1.2s step-end infinite;
+  }
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Custom brand scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: hsl(var(--cursor));
+  border-radius: 9999px;
+  border: 2px solid hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: hsl(var(--primary));
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--cursor)) hsl(var(--background));
+  }
+}
